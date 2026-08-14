@@ -1,0 +1,16 @@
+node_modules/
+.unit-build/
+.env
+.env.*
+!.env.example
+
+reports/artifacts/
+reports/html/
+reports/results/*.json
+reports/repairs/*.json
+playwright-report/
+test-results/
+
+*.log
+.DS_Store
+Thumbs.db

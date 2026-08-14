@@ -1,0 +1,29 @@
+{
+  "name": "maintainable-playwright-architecture",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Business-first Playwright automation architecture with safe failure classification and provider-neutral healing boundaries.",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test:unit": "tsc -p tsconfig.unit.json && node --test --test-isolation=none .unit-build/tests/unit/*.test.js",
+    "test:smoke": "playwright test --grep @smoke",
+    "test:regression": "playwright test --grep @regression",
+    "test:full": "playwright test",
+    "test:failed": "playwright test --last-failed --pass-with-no-tests --reporter=list",
+    "test:heal": "tsx src/healer/healing-runner.ts",
+    "test:migrate": "tsx src/healer/migration-runner.ts"
+  },
+  "dependencies": {
+    "dotenv": "^17.2.2",
+    "yaml": "^2.8.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.55.0",
+    "@types/node": "^24.3.0",
+    "tsx": "^4.20.5",
+    "typescript": "^5.9.2"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

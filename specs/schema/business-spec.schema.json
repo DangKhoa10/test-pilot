@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "business-spec.schema.json",
+  "title": "Business specification",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "feature", "title", "goal", "preconditions", "steps", "expected"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^[A-Z][A-Z0-9_-]+-[0-9]{3,}$" },
+    "feature": { "type": "string", "minLength": 1 },
+    "title": { "type": "string", "minLength": 1 },
+    "goal": { "type": "string", "minLength": 1 },
+    "preconditions": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+    "testData": {
+      "type": "object",
+      "additionalProperties": { "type": "string", "minLength": 1 }
+    },
+    "steps": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } },
+    "expected": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } }
+  }
+}
